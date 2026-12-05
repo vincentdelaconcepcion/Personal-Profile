@@ -12,7 +12,7 @@
 #landing {
     display: grid;
     grid-template-columns: 3fr 2fr;   /* ~60% name side, ~40% photo side */
-    min-height: calc(100vh - 80px);   /* fills screen under the nav */
+    min-height: calc(100vh );   /* fills screen under the nav */
     background-color: var(--color-main);
 }
 

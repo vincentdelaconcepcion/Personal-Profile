@@ -1,25 +1,39 @@
-nav{
+nav {
+    position: fixed;               /* floats above the page */
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);   /* centers it horizontally */
+    z-index: 100;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 200px;
-    margin: 0;
-    padding: 2vh;
+    gap: 40px;
+    width: max-content;            /* shrinks to fit the links, not full width */
+    max-width: 92vw;
+    padding: 8px 14px;
+
     background-color: #990000;
-    
+    border-radius: 999px;          /* pill shape */
+    box-shadow: 0 8px 24px rgba(50, 0, 0, 0.35);
 }
 
-nav a{
+nav a {
     text-decoration: none;
     color: white;
-    font-size: 30px;
-    Text-align: center;
+    font-size: 26px;
+    text-align: center;
 }
 
-li{
+li {
     list-style: none;
     display: inline-block;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 10px 22px;
+    border-radius: 999px;
     transition: background-color 0.3s ease;
+
+}
+
+li:hover {
+    background-color: #320000;
 }
