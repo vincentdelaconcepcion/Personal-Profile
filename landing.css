@@ -1,26 +1,21 @@
-/* ===== Landing section: 60-30-10 color rule =====
-   60% -> tan   #CEA574  (page + name side background)
-   30% -> maroon #320000 (photo panel + name text)
-   10% -> red   #990000  (accent bar, photo frame, nav)
-*/
 :root {
-    --color-main: #CEA574;     /* 60% */
+    --color-main: #CEA574;      /* 60% */
     --color-secondary: #320000; /* 30% */
     --color-accent: #990000;    /* 10% */
 }
 
 #landing {
     display: grid;
-    grid-template-columns: 3fr 2fr;   /* ~60% name side, ~40% photo side */
-    min-height: calc(100vh );   /* fills screen under the nav */
+    grid-template-columns: 3fr 2fr;
+    height: 100vh;
     background-color: var(--color-main);
 }
 
-/* LEFT: name, big and centered vertically */
+/* LEFT: name */
 .landing-text {
     display: flex;
     flex-direction: column;
-    justify-content: center;          /* middle of the left side */
+    justify-content: center;
     padding: 0 8%;
 }
 
@@ -38,28 +33,33 @@
     background-color: var(--color-accent);
 }
 
-/* RIGHT: photo on a dark panel */
-.landing-photo {
+/* RIGHT: role + tagline */
+.landing-right {
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
+    padding: 0 10%;
     background-color: var(--color-secondary);
-    padding: 40px;
+    color: var(--color-main);
 }
 
-.landing-photo img {
-    width: 100%;
-    max-width: 420px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border: 8px solid var(--color-accent);
+.landing-right .role {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: bold;
+    text-transform: uppercase;
 }
 
-/* Stack on phones: photo on top, name below */
+.landing-right .tagline {
+    margin-top: 16px;
+    font-size: 1.25rem;
+    opacity: 0.85;
+}
+
 @media (max-width: 800px) {
     #landing {
         grid-template-columns: 1fr;
+        height: auto;
     }
-    .landing-photo { order: -1; }
-    .landing-text { padding: 48px 8%; }
+    .landing-text { padding: 80px 8%; }
+    .landing-right { padding: 48px 8%; }
 }
