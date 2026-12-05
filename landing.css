@@ -1,0 +1,65 @@
+/* ===== Landing section: 60-30-10 color rule =====
+   60% -> tan   #CEA574  (page + name side background)
+   30% -> maroon #320000 (photo panel + name text)
+   10% -> red   #990000  (accent bar, photo frame, nav)
+*/
+:root {
+    --color-main: #CEA574;     /* 60% */
+    --color-secondary: #320000; /* 30% */
+    --color-accent: #990000;    /* 10% */
+}
+
+#landing {
+    display: grid;
+    grid-template-columns: 3fr 2fr;   /* ~60% name side, ~40% photo side */
+    min-height: calc(100vh - 80px);   /* fills screen under the nav */
+    background-color: var(--color-main);
+}
+
+/* LEFT: name, big and centered vertically */
+.landing-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;          /* middle of the left side */
+    padding: 0 8%;
+}
+
+.landing-text h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 1.05;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+}
+
+.landing-text .accent-bar {
+    width: 120px;
+    height: 10px;
+    margin-top: 24px;
+    background-color: var(--color-accent);
+}
+
+/* RIGHT: photo on a dark panel */
+.landing-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-secondary);
+    padding: 40px;
+}
+
+.landing-photo img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 8px solid var(--color-accent);
+}
+
+/* Stack on phones: photo on top, name below */
+@media (max-width: 800px) {
+    #landing {
+        grid-template-columns: 1fr;
+    }
+    .landing-photo { order: -1; }
+    .landing-text { padding: 48px 8%; }
+}
