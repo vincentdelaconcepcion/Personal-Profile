@@ -33,7 +33,7 @@
     background-color: var(--color-accent);
 }
 
-/* RIGHT: role + tagline */
+/* RIGHT: roles */
 .landing-right {
     display: flex;
     flex-direction: column;
@@ -43,23 +43,62 @@
     color: var(--color-main);
 }
 
-.landing-right .role {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: bold;
+.eyebrow {
+    font-size: 0.9rem;
+    letter-spacing: 0.35em;
     text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 28px;
 }
 
-.landing-right .tagline {
-    margin-top: 16px;
-    font-size: 1.25rem;
-    opacity: 0.85;
+/* little red line before the label */
+.eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 3px;
+    margin-right: 14px;
+    vertical-align: middle;
+    background-color: var(--color-accent);
 }
 
-@media (max-width: 800px) {
-    #landing {
-        grid-template-columns: 1fr;
-        height: auto;
-    }
-    .landing-text { padding: 80px 8%; }
-    .landing-right { padding: 48px 8%; }
+.roles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.roles li {
+    display: block;                 /* overrides the nav li style */
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(206, 165, 116, 0.3);
+    border-radius: 0;
+    font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.roles li:first-child {
+    border-top: 1px solid rgba(206, 165, 116, 0.3);
+}
+
+.roles li:hover {
+    transform: translateX(12px);
+    color: #fff;
+}
+
+.roles .num {
+    display: inline-block;
+    width: 3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #ff4d4d;                 /* brighter red so it's readable on maroon */
+}
+
+.tagline {
+    margin-top: 32px;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.75;
 }
